@@ -1,7 +1,8 @@
 /* Berlin Harriers — next-run display.
    Stores nothing, reads nothing from the device, makes no network requests.
    The schedule is fully present in the HTML; this only adds a highlight
-   and, on a run page, the date of that run's next occurrence. The race
+   and, on a run page, the date of that run's next occurrence (shown, and
+   given to search engines as the Event's startDate). The race
    calendar is complete in the HTML too; this only places the "Upcoming
    races" marker and scrolls the list to it. */
 (() => {
@@ -62,6 +63,25 @@
       { timeZone: "Europe/Berlin", day: "numeric", month: "long", ...opts }).format(when);
     const text = isToday ? `Today, ${fmt({})}` : fmt({ weekday: "long" });
     dateEls.forEach(el => { el.textContent = text; });
+  }
+
+  // Run pages: the Event microdata needs a concrete startDate, which a weekly
+  // run only has once we know the next occurrence. ISO 8601 with Berlin's
+  // UTC offset on that day (+01:00 or +02:00).
+  const event = document.querySelector('[itemtype="https://schema.org/Event"]');
+  if (event && !event.querySelector(':scope > [itemprop="startDate"]')) {
+    const when = new Date(Date.now() + best.delta * 60000);
+    const ymd = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(when);
+    const tz = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Berlin", timeZoneName: "longOffset"
+    }).formatToParts(when).find(p => p.type === "timeZoneName").value;   // "GMT+01:00"
+    const offset = /^GMT[+-]\d\d:\d\d$/.test(tz) ? tz.slice(3) : "";
+    const meta = document.createElement("meta");
+    meta.setAttribute("itemprop", "startDate");
+    meta.content = `${ymd}T${d.time}${offset}`;
+    event.prepend(meta);
   }
 
   // Carousel: land on the next run without moving the page.
