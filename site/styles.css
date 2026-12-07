@@ -254,8 +254,12 @@
   .season .ev{font-weight:700}
   .season .rs{font-family:var(--dsp);color:var(--brand);font-size:var(--s--1);white-space:nowrap}
   .season .rs.win{color:var(--volt-ink)}
-  .season .now{background:var(--purple);color:var(--on-purple);padding:.35rem 1.1rem;
+  .season .now,.season .yr{background:var(--purple);color:var(--on-purple);padding:.35rem 1.1rem;
     font-family:var(--body);font-weight:700;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase}
+  /* Year dividers in the race list: the marker's band, in ink, sticky while
+     that year's races scroll past. */
+  .season .yr{margin:0;line-height:inherit;background:var(--ink);color:var(--paper);
+    position:sticky;inset-block-start:0;z-index:1}
   .season .row.up .ev{color:var(--ink-soft)}
   @container season (inline-size < 36rem){
     .season .races{max-block-size:25.25rem}  /* rows grow when names wrap */
