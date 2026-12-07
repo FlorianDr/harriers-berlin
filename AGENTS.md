@@ -58,7 +58,13 @@ Three hand-written files, no framework:
   `data-day` / `data-time` / `data-label` / `data-where` attributes are the data source for the
   script. The schedule must stay complete in the HTML — the page has to work with JS disabled.
   Structured data is **microdata attributes, not JSON-LD**, deliberately (no `<script>` beyond
-  `app.js`).
+  `app.js`). Each run page's `<main>` is a schema.org `Event`. A weekly run has no fixed date, so
+  `app.js` adds `startDate` (the next occurrence, with Berlin's UTC offset) at runtime; Google
+  renders JS before reading it. Everything else in the Event is static HTML: `eventStatus`,
+  `image` (the page's social card), a free `Offer`, and a hidden `PostalAddress` + `geo` in each
+  `Place`. Club runs deliberately have no `organizer`: the disclaimer says they are not organised
+  by the club (the parkrun page names parkrun). When a meeting point moves, update its address
+  and coordinates too.
 - **`styles.css`** — organised as `@layer tokens, base, layout, devices, components, motion`. All
   colour is `oklch()` tokens defined once via `light-dark()` in `:root`; never add a colour that
   only exists inside a media query or `[data-theme]` block. Layout switches use **container
