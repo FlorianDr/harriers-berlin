@@ -77,6 +77,9 @@ Three hand-written files, no framework:
   script inserts the marker before the first race on or after today in Berlin, then sets the
   list's `scrollTop` so it opens at the bottom. Without JS the list is complete, just unmarked.
   To add a race, insert its row in date order; when a race is over, add its result (`<span class="rs">N ran</span>`).
+  A top-10 finish (overall, or among men or women) is added to the count, e.g. `4 ran · 2nd
+  overall`, with `class="rs win"`; age-group places don't count. Each year's races start with
+  `<h3 class="yr">YYYY</h3>`. Results only ever give numbers, never who ran (see below).
 - **`impressum.html`** — German legal page (Impressum + Datenschutzerklärung), shares `styles.css`.
 - `.htaccess` is the live server config (Apache on Hetzner): one-step redirect to
   `https://berlinharriers.de` (no `www`), security headers including the CSP, `no-cache`, MIME
@@ -88,6 +91,12 @@ Three hand-written files, no framework:
 
 ## Constraints that are easy to break
 
+- **Never commit a member's or runner's name.** Not in the site, code, comments, commit messages,
+  branch names, or PR titles, bodies or comments. Race results go in as head counts and placings
+  only (`12 ran · 1st 10k & 20k`), even though the results themselves are public elsewhere. Member
+  lists, result spreadsheets and research notes stay outside the repository. Before every commit
+  and PR, check the diff and the message text against the names you worked with. The only names
+  allowed are the ones the Impressum is legally required to publish.
 - **Privacy promise is load-bearing.** The Datenschutzerklärung states: no cookies, no
   local/session storage, no third-party fonts, maps, embeds or analytics, and that the only script
   reads the clock and sends nothing. That is why no consent banner is needed. Any change that adds a
